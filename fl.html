@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PATCH.FLSTUDIO.IO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: monospace;
+    }
+
+    body {
+      background: black;
+      color: #00ff88;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* hacker bg */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* logo */
+    .logo {
+      width: 120px;
+      margin-top: 40px;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-top: 20px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    p {
+      color: #aaa;
+      margin: 15px 0 25px;
+    }
+
+    /* boton */
+    .btn {
+      background: #00ff88;
+      color: black;
+      padding: 15px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00ff88;
+    }
+
+    /* box */
+    .box {
+      margin: 50px auto;
+      max-width: 600px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid #00ff88;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* contador */
+    .counter {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #00ff88;
+    }
+
+    /* anim */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- hacker canvas -->
+  <canvas id="matrix"></canvas>
+
+  <!-- logo -->
+  <img src="logo.png" class="logo">
+
+  <h1>PATCHED.FL.STUDIO.MOD</h1>
+  <p>¡Mod increible, no hay licencia!</p>
+
+  <a class="btn" href="https://drive.google.com/file/d/1rhdUH-lVNPrmYN4EtzNhww7gKmw8cwB1/view" target="_blank" onclick="playSound()">
+    DESCARGAR MOD
+  </a>
+
+  <div class="counter" id="counter">
+    Cargando descargas...
+  </div>
+
+  <div class="box">
+    <h2>Instalación</h2>
+    <p>
+      Delete previous version (It is mandatory to turn off the antivirus before doing all this)
+
+      Disable the Antivirus
+
+      install FL.Studio.v25.2.5.5319.exe
+
+      Once installed open FL Studio 25
+
+      Enjoy!
+    </p>
+  </div>
+
+  <footer style="margin-top:30px; color:#555;">
+    by prod.shiny
+  </footer>
+
+  <!-- sonido -->
+  <audio id="clickSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-3.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function playSound() {
+      document.getElementById("clickSound").play();
+    }
+    /* contador fake realista */
+    let count = Math.floor(Math.random() * 5000) + 8000;
+
+    function updateCounter() {
+      count += Math.floor(Math.random() * 5);
+      document.getElementById("counter").innerText =
+        count.toLocaleString() + " descargas";
+    }
+    setInterval(updateCounter, 2000);
+    updateCounter();
+    /* matrix hacker effect */
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+    let letters = "01";
+    letters = letters.split("");
+    let fontSize = 14;
+    let columns = canvas.width / fontSize;
+    let drops = [];
+    for (let i = 0; i < columns; i++) drops[i] = 1;
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ff88";
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        let text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+          drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 33);
+  </script>
+
+</body>
+
+</html>
